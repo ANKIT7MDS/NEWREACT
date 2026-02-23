@@ -1,0 +1,25 @@
+{
+  "name": "eventlens-monorepo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:app": "vite --config app/vite.config.js",
+    "build:app": "vite build --config app/vite.config.js",
+    "preview:app": "vite preview --config app/vite.config.js --host",
+    "build:dist": "node scripts/build-dist.js",
+    "bump": "node tools/bump-version.js",
+    "check": "node tools/check-site.js",
+    "dupes": "node tools/find-duplicates.js",
+    "similarity": "node tools/similarity-report.js",
+    "publish:app": "node scripts/publish-app.js"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.10"
+  }
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<!-- EventLens build: 2026-02-17 04:08:31 -->
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Program Info - EventLens</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/political_program_info_form.script1.js?v=20260222_2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <script src="assets/js/common/political-forms.shared2.js?v=20260222_2"></script>
+    <link rel="stylesheet" href="assets/css/common/political_form_shared.style1.css?v=20260222_2"/>
+
+</head>
+    <body class="min-h-screen flex items-center justify-center p-4 font-sans mode-dark">
+
+    <div class="w-full max-w-lg glass rounded-2xl p-6 relative overflow-hidden transition-all duration-500" id="main-container">
+    <div class="absolute top-0 left-0 w-full h-1 brand-bg"></div>
+
+    <div id="header-image" class="hidden w-full h-24 rounded-xl mb-4 bg-slate-800/40 border border-white/5 overflow-hidden bg-cover bg-center"></div>
+
+    <div class="text-center mb-6" id="form-header">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/5 text-orange-500 mb-3 overflow-hidden border border-white/10">
+            <i id="default-icon" class="fa-solid fa-circle-info text-2xl"></i>
+            <img id="custom-logo" src="" class="w-full h-full object-cover hidden" alt="logo">
+        </div>
+        <h1 id="org-name" class="text-2xl font-extrabold brand-text">प्रोग्राम इन्फो</h1>
+        <p id="org-subtitle" class="text-slate-300/80 text-xs mt-1">Program Information</p>
+        <p id="org-tagline" class="text-slate-400 text-[11px] mt-2 hidden"></p>
+    </div>
+
+      <form id="f" class="space-y-4">
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300/80 mb-1">Level</label>
+          <div class="relative">
+            <select id="level" class="w-full rounded-lg px-3 py-2.5 text-sm input-field appearance-none">
+              <option value="district">District</option>
+              <option value="vidhansabha">Vidhan Sabha</option>
+              <option value="mandal" selected>Mandal</option>
+            </select>
+            <i class="fa-solid fa-chevron-down absolute right-3 top-3.5 text-slate-500 text-xs pointer-events-none"></i>
+          </div>
+          <p id="level-note" class="text-[10px] text-slate-400 mt-1"></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300/80 mb-1">कार्यक्रम का नाम</label>
+          <div class="relative">
+            <select id="program_name" class="w-full rounded-lg px-3 py-2.5 text-sm input-field appearance-none" required>
+              <option value="">— कार्यक्रम चुनें —</option>
+              <option value="कार्यक्रम-1">कार्यक्रम-1</option>
+            </select>
+            <i class="fa-solid fa-chevron-down absolute right-3 top-3.5 text-slate-500 text-xs pointer-events-none"></i>
+          </div>
+        </div>
+
+        <div id="wrap-district">
+          <label class="block text-xs font-medium text-slate-300/80 mb-1">जिला</label>
+          <select id="district" class="w-full rounded-lg px-3 py-2.5 text-sm input-field">
+            <option value="">— जिला चुनें —</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div id="wrap-vidhansabha">
+            <label class="block text-xs font-medium text-slate-300/80 mb-1">विधानसभा</label>
+            <select id="vidhansabha" class="w-full rounded-lg px-3 py-2.5 text-sm input-field" disabled>
+              <option value="">— पहले जिला चुनें —</option>
+            </select>
+          </div>
+          <div id="wrap-mandal">
+            <label class="block text-xs font-medium text-slate-300/80 mb-1">मंडल</label>
+            <select id="mandal" class="w-full rounded-lg px-3 py-2.5 text-sm input-field" disabled>
+              <option value="">— पहले विधानसभा चुनें —</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-300/80 mb-1">तारीख</label>
+            <input type="date" id="program_date" class="w-full rounded-lg px-3 py-2.5 text-sm input-field" required>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300/80 mb-1">समय</label>
+            <input type="time" id="program_time" class="w-full rounded-lg px-3 py-2.5 text-sm input-field">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300/80 mb-1">स्थान / Venue</label>
+          <input type="text" id="venue" class="w-full rounded-lg px-3 py-2.5 text-sm input-field" placeholder="Venue" required>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300/80 mb-1">विवरण</label>
+          <textarea id="details" rows="4" class="w-full rounded-lg px-3 py-2.5 text-sm input-field" placeholder="Program details" required></textarea>
+        </div>
+
+        <!-- Photo upload removed as per requirements -->
+
+        <button type="submit" id="submitBtn" class="w-full brand-bg text-white font-extrabold py-3 rounded-xl shadow-lg shadow-orange-500/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 hover:opacity-95">
+          <span>सुरक्षित करें (Save)</span><i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </form>
+
+    <div id="status" class="mt-4 text-center text-xs font-medium hidden"></div>
+    <div class="mt-4 text-center text-[11px] text-slate-400/80">
+      <span id="footer-text"></span>
+    </div>
+</div>
+
+    <!-- SUCCESS SCREEN -->
+<div id="success-screen" class="hidden w-full max-w-lg glass rounded-2xl p-8 text-center flex flex-col items-center justify-center min-h-[420px]">
+    <div class="w-20 h-20 bg-emerald-500/15 text-emerald-400 rounded-full flex items-center justify-center mb-6 text-4xl shadow-lg shadow-emerald-500/10 border border-emerald-500/20">
+        <i class="fa-solid fa-check"></i>
+    </div>
+    <h2 class="text-2xl font-extrabold text-white mb-2">धन्यवाद!</h2>
+    <p id="success-msg" class="text-slate-200/90 mb-8 leading-relaxed">प्रोग्राम इन्फो सेव हो गई है।</p>
+    <button onclick="window.location.reload()" class="px-6 py-2.5 bg-white/10 hover:bg-white/15 border border-white/10 rounded-lg text-sm text-white transition">
+        <i class="fa-solid fa-rotate-right mr-2"></i> नया फॉर्म
+    </button>
+</div>
+
+        <script src="assets/js/district_data_79c2c28b09de.js?v=20260222_2"></script>
+<script src="assets/js/political_program_info_form.script3.js?v=20260222_2"></script>
+
+    </body>
+    </html>

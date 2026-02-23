@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>EventLens AI — Karyakarta Intelligence</title>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EventLens AI" />
+  <meta name="theme-color" content="#02050A" />
+  <meta name="description" content="AI-powered Karyakarta Intelligence" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2302050A'/%3E%3Ctext x='96' y='130' font-size='90' text-anchor='middle' fill='%23D4A017'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <script src="assets/js/political-search.script1.js?v=20260222_2"></script>
+
+    <link rel="stylesheet" href="assets/css/political-search.style1.css?v=20260222_2"/>
+
+
+  <script src="assets/js/political-search.script2.js?v=20260222_2"></script>
+</head>
+
+<body class="font-body">
+  <!-- Aurora background -->
+  <div class="aurora-orb-1"></div>
+  <div class="aurora-orb-2"></div>
+  <div class="aurora-orb-3"></div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer"></div>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav class="navbar sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-20 sm:h-24">
+        <div class="flex items-center gap-5">
+          <div class="logo-icon w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center flex-shrink-0 relative overflow-hidden group">
+            <div class="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+            <i class="fa-solid fa-bolt text-xl sm:text-2xl" style="color:#02050A"></i>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-2">
+              <span class="font-display text-white text-xl sm:text-2xl font-bold tracking-wide">EventLens</span>
+              <span class="font-display text-base sm:text-lg text-gradient-gold font-bold">AI</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 mt-1">
+              <div class="nav-status-dot"></div>
+              <p class="text-[10px] uppercase font-extrabold text-slate-400 tracking-[0.2em]">Karyakarta Intelligence</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="copySummaryBtn" class="hidden items-center gap-2 px-5 py-2.5 rounded-full btn-ghost text-xs font-bold uppercase tracking-widest border border-white/10 hover:border-gold-400 hover:text-gold-400">
+            <i class="fa-regular fa-copy text-sm"></i><span class="hidden sm:inline">Copy</span>
+          </button>
+          <div id="tokenDisplay" class="hidden items-center gap-2 px-4 py-2 rounded-full font-bold uppercase tracking-widest text-[10px] bg-teal-400/10 border border-teal-400/30 text-teal-400 shadow-[0_0_15px_rgba(62,207,178,0.2)]">
+            <i class="fa-solid fa-shield-halved text-sm"></i><span class="hidden sm:inline">Secured</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 relative z-10 safe-area-bottom" style="overflow-x:hidden;">
+    <div class="grid lg:grid-cols-12 gap-6 lg:gap-8">
+
+      <!-- ══ LEFT COLUMN ══ -->
+      <div class="lg:col-span-3 relative">
+        <div class="sticky top-24 space-y-4">
+          
+          <!-- ─ Step Indicator ─ -->
+          <div class="flex items-center justify-between px-3 bg-white/5 backdrop-blur-xl p-3 rounded-2xl border border-white/10 shadow-lg">
+            <div class="flex items-center gap-2">
+               <div class="step-num active" id="step1Num">1</div>
+               <span class="text-[10px] font-extrabold text-white uppercase tracking-widest hidden sm:block">सेल्फी</span>
+            </div>
+            <div class="step-line mx-1" id="stepLine1"></div>
+            <div class="flex items-center gap-2">
+               <div class="step-num pending" id="step2Num">2</div>
+               <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest hidden sm:block" id="step2Label">विवरण</span>
+            </div>
+            <div class="step-line mx-1" id="stepLine2"></div>
+            <div class="flex items-center gap-2">
+               <div class="step-num pending" id="step3Num">3</div>
+               <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest hidden sm:block" id="step3Label">रिजल्ट</span>
+            </div>
+          </div>
+
+          <!-- ─ STEP 1: Upload Card ─ -->
+          <div id="step1Card" class="glass relative overflow-hidden group">
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400 to-transparent opacity-70"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+            
+            <div class="p-6 sm:p-8 relative z-10">
+              <div class="flex items-center gap-5 mb-8">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gold-400/10 border border-gold-400/30 shadow-[0_0_20px_rgba(212,160,23,0.15)]">
+                  <i class="fa-solid fa-face-viewfinder text-xl text-gold-400"></i>
+                </div>
+                <div>
+                  <h2 class="font-display font-bold text-gradient-gold text-xl tracking-wide">AI फेस सर्च</h2>
+                  <p class="text-xs text-slate-400 mt-1 font-medium tracking-wide">कार्यकर्ता की तुरंत पहचान करें</p>
+                </div>
+              </div>
+
+              <div class="relative mb-6">
+                <label class="upload-zone rounded-3xl flex flex-col items-center justify-center cursor-pointer min-h-[280px]">
+                  <input id="selfieInput" accept="image/*" type="file" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer z-20" onchange="previewImage(this)" />
+                  <div id="uploadPlaceholder" class="flex flex-col items-center justify-center py-10 pointer-events-none select-none upload-zone-inner relative">
+                    <!-- Scan corners -->
+                    <div class="scan-corner scan-corner-tl"></div>
+                    <div class="scan-corner scan-corner-tr"></div>
+                    <div class="scan-corner scan-corner-bl"></div>
+                    <div class="scan-corner scan-corner-br"></div>
+                    <div class="w-28 h-28 rounded-full flex items-center justify-center mb-6 pulse-ring bg-slate-900/80 border border-gold-400/40 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.5)] relative">
+                      <!-- Face scan SVG ring -->
+                      <div class="face-scan-ring">
+                        <svg class="face-scan-svg" viewBox="0 0 100 100">
+                          <circle class="face-scan-circle" cx="50" cy="50" r="45"/>
+                          <circle class="face-scan-circle-2" cx="50" cy="50" r="40"/>
+                        </svg>
+                      </div>
+                      <i class="fa-solid fa-camera text-5xl text-gold-400 relative z-10"></i>
+                    </div>
+                    <span class="font-bold text-white text-xl mb-2 tracking-wide" style="font-family:'Noto Sans Devanagari',sans-serif;">📸 Camera खोलें</span>
+                    <span class="text-sm text-slate-400 font-medium px-6 text-center" style="font-family:'Noto Sans Devanagari',sans-serif;">सेल्फी लेने के लिए यहाँ टैप करें</span>
+                  </div>
+                  <img id="preview" class="hidden absolute inset-0 w-full h-full object-cover rounded-3xl z-10 shadow-2xl" alt="Preview" />
+                  <div id="scanLine" class="hidden absolute left-0 w-full scan-line z-10 pointer-events-none" style="animation:scandown 2.5s ease-in-out infinite;"></div>
+                </label>
+              </div>
+
+              <label class="flex items-center justify-center gap-3 w-full py-4 rounded-2xl btn-ghost text-sm font-bold cursor-pointer mb-6 border-dashed">
+                <input id="uploadInput" accept="image/*" type="file" class="hidden" onchange="previewImage(this)" />
+                <i class="fa-solid fa-images text-lg text-gold-400"></i>
+                <span class="tracking-wide">या गैलरी से फोटो चुनें</span>
+              </label>
+
+              <button id="searchBtn" class="btn-primary w-full text-base flex items-center justify-center gap-3 z-10 lg:flex hidden">
+                <i class="fa-solid fa-magnifying-glass text-xl"></i>
+                <span>चेहरा खोजें</span>
+              </button>
+
+              <div id="statusBox" class="hidden mt-5 text-center"></div>
+            </div>
+          </div>
+
+          <!-- ─ STEP 2: Match + Mandatory Name/Mobile ─ -->
+          <div id="step2Card" class="hidden glass relative overflow-hidden animate-slidein">
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-teal-400 to-transparent opacity-80 shadow-[0_0_15px_rgba(62,207,178,0.5)]"></div>
+            <div class="p-6 sm:p-8 relative z-10">
+              <div id="matchSummary" class="text-center mb-8">
+                <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5 bg-teal-400/10 border border-teal-400/40 shadow-[0_0_40px_rgba(62,207,178,0.3)]">
+                  <i class="fa-solid fa-fingerprint text-4xl text-teal-400"></i>
+                </div>
+                <div class="font-display font-bold text-gradient-teal text-2xl mb-2 tracking-wide" id="matchTitle">मैच मिल गया!</div>
+                <div class="text-sm text-slate-400 font-medium tracking-wide" id="matchSubtitle">डेटा अनलॉक करने के लिए विवरण भरें</div>
+                <div class="flex justify-center gap-3 mt-5 flex-wrap" id="matchPills"></div>
+              </div>
+
+              <div class="h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent mb-8"></div>
+
+              <div class="space-y-6 mb-8">
+                <div>
+                  <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-3 text-slate-300">
+                    नाम <span class="text-red-500 text-lg leading-none">*</span>
+                    <span class="ml-auto text-[10px] px-3 py-1 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20">अनिवार्य</span>
+                  </label>
+                  <div class="relative group">
+                    <i class="fa-solid fa-user absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none group-focus-within:text-gold-400 transition-colors"></i>
+                    <input id="nameInput" type="text" placeholder="कार्यकर्ता का पूरा नाम" class="field-input pl-14" autocomplete="name" style="font-family:'Noto Sans Devanagari','Outfit',sans-serif;" />
+                  </div>
+                </div>
+                <div>
+                  <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-3 text-slate-300">
+                    मोबाइल नंबर <span class="text-red-500 text-lg leading-none">*</span>
+                    <span class="ml-auto text-[10px] px-3 py-1 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20">अनिवार्य</span>
+                  </label>
+                  <div class="relative group">
+                    <i class="fa-solid fa-mobile-screen absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none group-focus-within:text-gold-400 transition-colors"></i>
+                    <input id="mobileInput" type="tel" placeholder="10 अंकों का नंबर" class="field-input pl-14 font-mono tracking-widest text-lg" maxlength="10" pattern="[0-9]{10}" autocomplete="tel" />
+                  </div>
+                  <p id="mobileError" class="hidden text-xs mt-3 ml-2 text-red-400 flex items-center gap-2 font-medium"><i class="fa-solid fa-circle-exclamation"></i> कृपया सही 10 अंक का नंबर डालें</p>
+                </div>
+              </div>
+
+              <button id="confirmBtn" class="btn-success w-full text-lg flex items-center justify-center gap-3 mb-4 shadow-[0_10px_30px_rgba(62,207,178,0.3)]">
+                <i class="fa-solid fa-unlock-keyhole"></i> रिपोर्ट अनलॉक करें
+              </button>
+              <button id="newSearchBtn" class="btn-ghost w-full py-4 rounded-xl text-sm font-bold uppercase tracking-widest border-dashed">
+                <i class="fa-solid fa-arrow-rotate-left mr-2"></i>रद्द करें / नई खोज
+              </button>
+            </div>
+          </div>
+
+          <!-- ─ Stats (visible after results load) ─ -->
+          <div id="statsDashboard" class="hidden space-y-3 animate-fadeup">
+            <!-- Profile Hero Banner -->
+            <div id="profileHero" class="hidden p-4 rounded-2xl overflow-hidden" style="background:linear-gradient(135deg,rgba(17,32,68,0.7) 0%,rgba(2,5,10,0.9) 100%);border:1px solid rgba(212,160,23,0.2);backdrop-filter:blur(40px);">
+              <div class="flex items-center gap-3 relative z-10">
+                <div class="relative flex-shrink-0">
+                  <img id="profileAvatarImg" class="profile-avatar hidden" src="" alt="Profile" style="width:52px;height:52px;" />
+                  <div id="profileAvatarPlaceholder" class="flex items-center justify-center bg-gold-400/10 border-gold-400/40 rounded-full" style="width:52px;height:52px;border:2px solid rgba(212,160,23,0.4);">
+                    <i class="fa-solid fa-user text-lg text-gold-400"></i>
+                  </div>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div id="profileNameDisplay" class="font-display font-bold text-white truncate text-sm" style="background:linear-gradient(135deg,#FFEAA7,#D4A017);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">—</div>
+                  <div class="flex items-center gap-2 mt-1 flex-wrap">
+                    <span id="profileMobileDisplay" class="text-[10px] font-mono text-slate-400 tracking-widest hidden"></span>
+                    <span class="text-[9px] px-2 py-0.5 rounded-md bg-teal-400/10 border border-teal-400/30 text-teal-400 font-extrabold uppercase tracking-widest">✓ Identified</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats grid - compact 3 col -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="stat-card p-3 group overflow-hidden">
+                <div class="text-[9px] font-extrabold uppercase tracking-widest mb-1 text-slate-500">Match</div>
+                <div class="text-xl font-display font-bold text-gradient-teal" id="scoreVal">—</div>
+                <div class="rounded-full overflow-hidden bg-white/10 h-1 mt-2 shadow-inner">
+                  <div id="scoreBar" class="stat-bar-fill w-0 bg-gradient-to-r from-teal-500 to-emerald-300" style="height:4px;"></div>
+                </div>
+              </div>
+              <div class="stat-card p-3 group overflow-hidden">
+                <div class="text-[9px] font-extrabold uppercase tracking-widest mb-1 text-slate-500">Events</div>
+                <div class="text-xl font-display font-bold text-white tracking-wide count-animate" id="eventCountVal">0</div>
+                <div id="timelineCount" class="hidden"></div>
+              </div>
+              <div class="stat-card p-3 group overflow-hidden">
+                <div class="text-[9px] font-extrabold uppercase tracking-widest mb-1 text-slate-500">Photos</div>
+                <div class="text-xl font-display font-bold text-white tracking-wide count-animate" id="photoCountVal">0</div>
+                <div id="photoCount" class="hidden"></div>
+                <div id="similarityText" class="hidden"></div>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button id="copySummaryBtnMobile" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-widest btn-ghost border border-white/10 bg-white/5 hover:bg-white/10">
+                <i class="fa-solid fa-share-nodes text-gold-400 text-sm"></i> Share
+              </button>
+              <button id="whatsappShareBtn" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-widest btn-whatsapp">
+                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+              </button>
+              <div id="btnAiReport" class="hidden"></div>
+            </div>
+            <!-- New Search button after results -->
+            <button id="newSearchFromResults" type="button" class="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-[11px] font-bold uppercase tracking-widest border border-dashed border-white/15 bg-white/3 text-slate-400 hover:text-white hover:border-white/30 transition-all mt-1">
+              <i class="fa-solid fa-arrow-rotate-left text-xs"></i> नई खोज करें
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ══ RIGHT COLUMN ══ -->
+      <div class="lg:col-span-9 space-y-6 relative">
+
+        <!-- Empty State -->
+        <div id="emptyState" class="glass rounded-[40px] flex flex-col items-center justify-center text-center p-10 min-h-[600px] relative overflow-hidden">
+          <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjEpIi8+PC9zdmc+')] opacity-50"></div>
+          
+          <!-- Animated face scan placeholder -->
+          <div class="w-44 h-44 rounded-full flex items-center justify-center mb-10 bg-slate-900/60 border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] animate-float relative z-10">
+            <svg class="absolute" width="176" height="176" viewBox="0 0 176 176">
+              <circle cx="88" cy="88" r="80" fill="none" stroke="rgba(212,160,23,0.15)" stroke-width="1"/>
+              <circle cx="88" cy="88" r="80" fill="none" stroke="rgba(212,160,23,0.5)" stroke-width="2" stroke-dasharray="502" stroke-dashoffset="502" style="animation:faceScanDash 3s linear infinite;transform-origin:center;"/>
+              <circle cx="88" cy="88" r="68" fill="none" stroke="rgba(62,207,178,0.3)" stroke-width="1" stroke-dasharray="427" stroke-dashoffset="427" style="animation:faceScanDash 3s linear infinite 1.5s;transform-origin:center;"/>
+            </svg>
+            <!-- Corner brackets -->
+            <div style="position:absolute;top:12px;left:12px;width:24px;height:24px;border-top:3px solid rgba(212,160,23,0.7);border-left:3px solid rgba(212,160,23,0.7);border-radius:4px 0 0 0;animation:scanCorner 2s ease-in-out infinite;"></div>
+            <div style="position:absolute;top:12px;right:12px;width:24px;height:24px;border-top:3px solid rgba(212,160,23,0.7);border-right:3px solid rgba(212,160,23,0.7);border-radius:0 4px 0 0;animation:scanCorner 2s ease-in-out infinite 0.25s;"></div>
+            <div style="position:absolute;bottom:12px;left:12px;width:24px;height:24px;border-bottom:3px solid rgba(212,160,23,0.7);border-left:3px solid rgba(212,160,23,0.7);border-radius:0 0 0 4px;animation:scanCorner 2s ease-in-out infinite 0.5s;"></div>
+            <div style="position:absolute;bottom:12px;right:12px;width:24px;height:24px;border-bottom:3px solid rgba(212,160,23,0.7);border-right:3px solid rgba(212,160,23,0.7);border-radius:0 0 4px 0;animation:scanCorner 2s ease-in-out infinite 0.75s;"></div>
+            <i class="fa-solid fa-microchip text-6xl text-slate-500 relative z-10"></i>
+          </div>
+          <h3 class="font-display text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400 mb-4 tracking-widest uppercase relative z-10">AI Engine Ready</h3>
+          <p class="text-base text-slate-400 max-w-md leading-relaxed mb-12 relative z-10" style="font-family:'Noto Sans Devanagari',sans-serif;">बाईं तरफ फोटो अपलोड करें और हमारा एडवांस्ड AI सिस्टम पूरे डेटाबेस को मिलीसेकंड्स में स्कैन करेगा।</p>
+          
+          <div class="grid grid-cols-3 gap-4 sm:gap-6 w-full max-w-lg relative z-10">
+            <div class="p-5 sm:p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:border-gold-400/30 group shadow-lg">
+              <i class="fa-solid fa-face-viewfinder mb-4 text-3xl text-gold-400/60 group-hover:text-gold-400 transition-colors"></i>
+              <span class="text-[11px] font-bold text-slate-300 block uppercase tracking-widest">Face AI</span>
+            </div>
+            <div class="p-5 sm:p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:border-teal-400/30 group shadow-lg">
+              <i class="fa-solid fa-bolt mb-4 text-3xl text-teal-400/60 group-hover:text-teal-400 transition-colors"></i>
+              <span class="text-[11px] font-bold text-slate-300 block uppercase tracking-widest">Instant</span>
+            </div>
+            <div class="p-5 sm:p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:border-red-400/30 group shadow-lg">
+              <i class="fa-solid fa-shield-halved mb-4 text-3xl text-red-400/60 group-hover:text-red-400 transition-colors"></i>
+              <span class="text-[11px] font-bold text-slate-300 block uppercase tracking-widest">Secure</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skeleton Loader -->
+        <div id="skeletonLoader" class="hidden glass rounded-[40px] p-10 min-h-[600px] relative overflow-hidden">
+          <div class="skeleton-scan-line"></div>
+          <div class="flex gap-5 mb-12 border-b border-white/10 pb-8">
+            <div class="h-12 w-40 rounded-2xl skeleton"></div>
+            <div class="h-12 w-40 rounded-2xl skeleton"></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 mb-12">
+             <div class="aspect-square rounded-3xl skeleton"></div>
+             <div class="aspect-square rounded-3xl skeleton"></div>
+             <div class="aspect-square rounded-3xl skeleton"></div>
+             <div class="aspect-square rounded-3xl skeleton hidden sm:block"></div>
+          </div>
+          <div class="space-y-8 pl-12 relative border-l-2 border-white/10">
+            <div class="relative"><div class="absolute -left-[57px] top-8 w-6 h-6 rounded-full skeleton border-4 border-[#02050A]"></div><div class="rounded-3xl skeleton h-40 w-full"></div></div>
+            <div class="relative"><div class="absolute -left-[57px] top-8 w-6 h-6 rounded-full skeleton border-4 border-[#02050A]"></div><div class="rounded-3xl skeleton h-32 w-3/4"></div></div>
+          </div>
+        </div>
+
+        <!-- Results Container -->
+        <div id="resultsContainer" class="hidden animate-fadeup">
+
+          <!-- Compact top bar: Tabs + Filters + Slideshow -->
+          <div class="glass rounded-2xl overflow-hidden mb-4 sticky top-20 z-30" style="border:1px solid rgba(255,255,255,0.07);">
+            <div class="flex items-center border-b px-3 gap-1" style="border-color:rgba(255,255,255,0.06);background:rgba(2,5,10,0.6);">
+              <button type="button" id="btnTabPhotos" class="tab-btn tab-active flex-shrink-0 px-4 py-3 text-xs gap-2 whitespace-nowrap" style="min-height:44px;font-size:12px;letter-spacing:0.05em;">
+                <i class="fa-regular fa-images"></i><span>Photos</span>
+              </button>
+              <button type="button" id="btnTabTimeline" class="tab-btn flex-shrink-0 px-4 py-3 text-xs gap-2 whitespace-nowrap" style="min-height:44px;font-size:12px;letter-spacing:0.05em;">
+                <i class="fa-solid fa-timeline"></i><span>Timeline</span>
+              </button>
+              <div class="flex-1"></div>
+              <button type="button" id="btnAllSlideshow" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-400/10 text-gold-400 font-extrabold uppercase tracking-widest hover:bg-gold-400 hover:text-navy-950 transition-all border border-gold-400/40 flex-shrink-0" style="font-size:10px;">
+                <i class="fa-solid fa-play text-xs"></i><span class="hidden sm:inline">Play All</span>
+              </button>
+            </div>
+
+            <div id="timelineFilters" class="hidden items-center gap-2 px-4 py-2.5 overflow-x-auto hide-scroll" style="background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.04);">
+              <button class="filter-btn filter-pill active" data-filter="all" style="font-family:'Noto Sans Devanagari',sans-serif;font-size:10px;padding:5px 12px;">सभी <span class="filter-count" id="countAll">0</span></button>
+              <button class="filter-btn filter-pill" data-filter="visitor_form" style="font-size:10px;padding:5px 12px;">Visitor <span class="filter-count" id="countVisitor">0</span></button>
+              <button class="filter-btn filter-pill" data-filter="president_tour_form" style="font-size:10px;padding:5px 12px;">Tour <span class="filter-count" id="countTour">0</span></button>
+              <button class="filter-btn filter-pill" data-filter="party_attendance" style="font-size:10px;padding:5px 12px;">Attendance <span class="filter-count" id="countAttendance">0</span></button>
+              <button class="filter-btn filter-pill" data-filter="mandal_reporting_form" style="font-size:10px;padding:5px 12px;">Mandal <span class="filter-count" id="countMandal">0</span></button>
+              <div class="ml-auto flex items-center gap-2 flex-shrink-0 pl-3" style="border-left:1px solid rgba(255,255,255,0.08);">
+                <input type="date" id="tlFromDate" class="rounded-lg px-2 py-1 text-[10px] font-bold bg-slate-900/80 border border-white/10 text-slate-300 focus:border-gold-400 outline-none transition-colors" style="width:110px;" title="From">
+                <i class="fa-solid fa-arrow-right-long text-slate-600 text-xs"></i>
+                <input type="date" id="tlToDate" class="rounded-lg px-2 py-1 text-[10px] font-bold bg-slate-900/80 border border-white/10 text-slate-300 focus:border-gold-400 outline-none transition-colors" style="width:110px;" title="To">
+                <button id="btnDownloadTimeline" title="Export" class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all">
+                  <i class="fa-solid fa-file-export text-slate-400 text-xs"></i><span class="hidden sm:inline">Export</span>
+                </button>
+              </div>
+              <div id="btnAiReportTimeline" class="hidden"></div>
+            </div>
+          </div>
+
+          <!-- Photos View - directly visible -->
+          <div id="viewPhotos" class="animate-fadeup">
+            <div id="photosGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+              <!-- injected -->
+            </div>
+            <div class="text-center mt-6 text-[10px] font-extrabold tracking-[0.15em] uppercase flex items-center justify-center gap-2 text-slate-500 py-3 rounded-2xl border border-white/5" style="background:rgba(255,255,255,0.02);">
+              <i class="fa-solid fa-shield-check text-teal-400 text-xs"></i> 100% Encrypted & Secure Database
+            </div>
+          </div>
+
+          <!-- Timeline View -->
+          <div id="viewTimeline" class="hidden relative pl-8 sm:pl-10 timeline-rail space-y-6 animate-fadeup pb-8">
+            <!-- injected -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PPT SLIDESHOW OVERLAY ══ -->
+  <div id="slideshowOverlay">
+    <div id="slideshowTopBar">
+      <div style="display:flex;align-items:center;gap:16px;min-width:0;flex:1;">
+        <button id="ssClose" class="ss-ctrl-btn"><i class="fa-solid fa-xmark text-xl"></i></button>
+        <div id="slideshowTitle">Event</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;flex-shrink:0;">
+        <div id="slideshowCounter"></div>
+        <button id="ssAutoplay" class="ss-ctrl-btn"><i class="fa-solid fa-play text-base"></i></button>
+      </div>
+    </div>
+    <div id="slideshowProgress"><div id="slideshowProgressBar" style="width:0%"></div></div>
+    <div id="slideshowMain">
+      <div id="ssPhotoSide">
+        <button class="ss-nav-btn" id="ssPrev"><i class="fa-solid fa-chevron-left"></i></button>
+        <img id="slideshowImg" src="" alt="Event Photo" />
+        <button class="ss-nav-btn" id="ssNext"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <div id="ssDetailSide">
+        <div id="ssDetailHeader">
+          <div id="ssDetailTitle">Event Details</div>
+          <div id="ssDetailBadges" class="flex flex-wrap gap-2 mt-4"></div>
+        </div>
+        <div id="ssDetailScroll" class="custom-scrollbar">
+          <!-- detail rows injected -->
+        </div>
+      </div>
+    </div>
+    <div id="ssThumbRow" class="custom-scrollbar"></div>
+  </div>
+
+  <!-- ══ DETAIL MODAL ══ -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 transition-opacity opacity-0 bg-black/90 backdrop-blur-md" id="modalBackdrop"></div>
+    <div class="fixed inset-0 z-10 overflow-y-auto">
+      <div class="flex min-h-full items-center justify-center p-4 sm:p-8">
+        <div class="relative w-full h-full lg:h-auto lg:max-h-[90vh] lg:max-w-5xl transform overflow-hidden rounded-[32px] text-left shadow-[0_0_100px_rgba(0,0,0,1)] transition-all opacity-0 scale-95 flex flex-col modal-panel" id="modalPanel">
+          <div class="flex items-center justify-between px-8 py-6 z-10 bg-white/5 border-b border-white/10 backdrop-blur-xl">
+            <h3 class="font-bold text-white text-lg pr-4 truncate tracking-wide" id="detailModalTitle">Details</h3>
+            <button id="detailModalClose" class="w-12 h-12 flex items-center justify-center rounded-full bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 transition-all border border-white/10 hover:scale-110">
+              <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+          </div>
+          <div class="flex-1 overflow-y-auto custom-scrollbar bg-black/40" id="detailModalBody"></div>
+          <div id="carouselControls" class="hidden absolute top-1/2 -translate-y-1/2 w-full flex justify-between px-6 pointer-events-none">
+            <button id="prevBtn" class="pointer-events-auto w-14 h-14 rounded-full flex items-center justify-center text-white bg-black/60 border border-white/20 backdrop-blur-xl hover:bg-gold-400 hover:text-black hover:border-gold-400 transition-all hover:scale-110 shadow-xl"><i class="fa-solid fa-chevron-left text-xl"></i></button>
+            <button id="nextBtn" class="pointer-events-auto w-14 h-14 rounded-full flex items-center justify-center text-white bg-black/60 border border-white/20 backdrop-blur-xl hover:bg-gold-400 hover:text-black hover:border-gold-400 transition-all hover:scale-110 shadow-xl"><i class="fa-solid fa-chevron-right text-xl"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <link rel="stylesheet" href="assets/css/political-search.style2.css?v=20260222_2"/>
+
+
+<!-- ══ JAVASCRIPT (Untouched, Logic completely preserved) ══ -->
+<script src="assets/js/political-search.script3.js?v=20260222_2"></script>
+
+  <!-- ══ MOBILE BOTTOM BAR ══ -->
+  <div id="mobileBottomBar">
+    <button id="mobileSearchBtn" class="btn-primary flex-1 text-sm flex items-center justify-center gap-2 ripple-container" style="min-height:48px;">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span id="mobileBottomBtnText">चेहरा खोजें</span>
+    </button>
+    <button id="mobileConfirmBtn" class="btn-success hidden flex-1 text-sm flex items-center justify-center gap-2 ripple-container" style="min-height:48px;">
+      <i class="fa-solid fa-unlock-keyhole"></i>
+      <span>रिपोर्ट अनलॉक करें</span>
+    </button>
+  </div>
+
+  <script src="assets/js/political-search.script4.js?v=20260222_2"></script>
+
+<script src="assets/js/political-search.script5.js?v=20260222_2"></script>
+
+
+  <script src="assets/js/political-search.script6.js?v=20260222_2"></script>
+</body>
+</html>

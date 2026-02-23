@@ -1,0 +1,531 @@
+        /* --- CORE VARIABLES --- */
+        :root {
+            --primary: #00e676;
+            --bg: #050505;
+            --panel: #111;
+            --text: #ffffff;
+            --text-muted: #a1a1aa;
+            --border: #27272a;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent; 
+            outline: none; 
+        }
+
+        body { 
+            margin: 0; 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* --- 1. LOGIN SCREEN STYLES --- */
+        #authView {
+            position: fixed; 
+            inset: 0; 
+            z-index: 3000;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+        }
+
+        .login-card {
+            background: var(--panel); 
+            padding: 40px; 
+            border-radius: 24px;
+            border: 1px solid var(--border); 
+            width: 90%; 
+            max-width: 380px;
+            text-align: center; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        }
+
+        .login-card h2 {
+            margin-top: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .login-card p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .pin-input {
+            background: #000; 
+            border: 1px solid var(--border); 
+            color: var(--primary);
+            padding: 16px; 
+            border-radius: 14px; 
+            width: 100%; 
+            font-size: 22px;
+            text-align: center; 
+            letter-spacing: 8px; 
+            margin-bottom: 20px; 
+            font-weight: 800;
+            transition: all 0.3s ease;
+        }
+
+        .pin-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 230, 118, 0.2);
+        }
+        
+        /* --- 2. MAIN LAYOUT STYLES --- */
+        #galleryView { 
+            display: none; 
+            padding-bottom: 100px;
+        }
+
+        /* Hero / Branding Section */
+        .hero {
+            height: 320px;
+            background-size: cover; 
+            background-position: center;
+            position: relative; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            background-color: #111;
+        }
+
+        .hero-overlay { 
+            position: absolute; 
+            inset: 0; 
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), var(--bg)); 
+        }
+
+        .brand-content {
+            position: relative; 
+            z-index: 2; 
+            text-align: center;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .brand-logo {
+            width: 110px; 
+            height: 110px; 
+            border-radius: 50%;
+            border: 4px solid var(--primary); 
+            background: #000;
+            margin-bottom: 15px; 
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            display: block; 
+        }
+
+        .brand-title { 
+            font-family: 'Outfit', sans-serif; 
+            font-size: 28px; 
+            font-weight: 800; 
+            margin: 0; 
+            text-shadow: 0 2px 8px rgba(0,0,0,0.8); 
+        }
+
+        .brand-subtitle {
+            font-size: 14px; 
+            color: #ddd; 
+            margin-top: 5px;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.8);
+        }
+
+        /* PEOPLE BAR (FACE GROUPING) */
+        .people-bar-container {
+            padding: 20px 15px; 
+            background: var(--bg); 
+            border-bottom: 1px solid var(--border); 
+            overflow-x: auto; 
+            white-space: nowrap; 
+            -webkit-overflow-scrolling: touch;
+            display: none; /* Hidden until data loads */
+        }
+
+        .people-title { 
+            font-size: 11px; 
+            font-weight: 700; 
+            color: var(--text-muted); 
+            text-transform: uppercase; 
+            margin-bottom: 12px; 
+            letter-spacing: 1px;
+            padding-left: 5px;
+        }
+
+        .people-scroll { 
+            display: flex; 
+            gap: 16px; 
+            padding-left: 5px;
+        }
+
+        .person-bubble {
+            display: inline-flex; 
+            flex-direction: column; 
+            align-items: center; 
+            cursor: pointer; 
+            opacity: 0.7; 
+            transition: 0.2s; 
+            position: relative; 
+            flex-shrink: 0;
+        }
+
+        .person-bubble:hover {
+            opacity: 1;
+        }
+
+        .person-bubble.active { 
+            opacity: 1; 
+            transform: scale(1.1); 
+        }
+
+        .person-bubble.active img { 
+            border-color: var(--primary); 
+            box-shadow: 0 0 15px var(--primary); 
+        }
+
+        .person-img {
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 2px solid transparent; 
+            background: #222;
+            transition: border-color 0.3s ease;
+        }
+
+        .person-count {
+            position: absolute; 
+            bottom: -5px; 
+            right: -5px; 
+            background: var(--panel); 
+            color: #fff; 
+            font-size: 10px; 
+            padding: 2px 6px; 
+            border-radius: 10px; 
+            border: 1px solid var(--border); 
+            font-weight: bold;
+        }
+
+        /* Sticky Filter Bar */
+        .sticky-header {
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+            background: rgba(5,5,5,0.95); 
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 15px;
+        }
+
+        .filter-row {
+            display: flex; 
+            gap: 10px; 
+            overflow-x: auto; 
+            padding-bottom: 5px;
+            align-items: center;
+        }
+
+        .search-box {
+            background: var(--panel); 
+            border: 1px solid var(--border);
+            border-radius: 50px; 
+            padding: 8px 16px; 
+            display: flex; 
+            align-items: center;
+            gap: 8px; 
+            flex: 1; 
+            min-width: 150px;
+        }
+
+        .search-box input {
+            background: transparent; 
+            border: none; 
+            color: #fff; 
+            font-size: 13px; 
+            width: 100%;
+        }
+
+        .icon-btn {
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%;
+            background: var(--panel); 
+            border: 1px solid var(--border);
+            color: var(--text); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            cursor: pointer; 
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background: #222;
+        }
+
+        .icon-btn.active { 
+            background: var(--primary); 
+            color: #000; 
+            border-color: var(--primary); 
+        }
+
+        /* Filter Chips */
+        .chip { 
+            padding: 6px 16px; 
+            border-radius: 20px; 
+            background: #222; 
+            border: 1px solid #444; 
+            color: #888; 
+            font-size: 13px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: 0.2s; 
+            white-space: nowrap; 
+        }
+
+        .chip.active { 
+            background: var(--primary); 
+            color: #000; 
+            border-color: var(--primary); 
+            transform: scale(1.05); 
+        }
+
+        /* Photo Grid */
+        .grid {
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 3px; 
+            padding: 3px; 
+        }
+        
+        @media (min-width: 768px) { 
+            .grid { 
+                grid-template-columns: repeat(5, 1fr); 
+                gap: 5px;
+                padding: 5px;
+            } 
+        }
+
+        .ph-card {
+            aspect-ratio: 1; 
+            background: #111; 
+            position: relative;
+            overflow: hidden; 
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        .ph-card img {
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+            transition: opacity 0.3s; 
+            opacity: 0;
+        }
+
+        .ph-card img.loaded { 
+            opacity: 1; 
+        }
+
+        .ph-actions {
+            position: absolute; 
+            top: 5px; 
+            right: 5px;
+            display: flex; 
+            flex-direction: column; 
+            gap: 5px;
+            z-index: 2;
+        }
+
+        .dot {
+            width: 20px; 
+            height: 20px; 
+            border-radius: 50%;
+            background: rgba(0,0,0,0.6); 
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            color: #fff; 
+            font-size: 10px;
+            backdrop-filter: blur(4px);
+        }
+
+        .dot.active { 
+            background: var(--primary); 
+            border-color: var(--primary); 
+            color: #000; 
+        }
+
+        .dot.fav-active { 
+            background: #ff4081; 
+            border-color: #ff4081; 
+            color: #fff; 
+        }
+
+        /* Load More Button */
+        .load-more-area { 
+            text-align: center; 
+            padding: 40px; 
+            padding-bottom: 120px; 
+        }
+
+        .btn-primary {
+            background: var(--primary); 
+            color: #000; 
+            border: none;
+            padding: 12px 30px; 
+            border-radius: 50px; 
+            font-weight: 700;
+            cursor: pointer; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+
+        /* Bottom Submit Bar */
+        .submit-bar {
+            position: fixed; 
+            bottom: 30px; 
+            left: 50%; 
+            transform: translateX(-50%) translateY(150%);
+            background: #1a1a1a; 
+            border: 1px solid var(--border);
+            padding: 12px 24px; 
+            border-radius: 50px;
+            display: flex; 
+            align-items: center; 
+            gap: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8); 
+            z-index: 900;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 90%; 
+            max-width: 400px; 
+            justify-content: space-between;
+        }
+
+        .submit-bar.show { 
+            transform: translateX(-50%) translateY(0); 
+        }
+
+        /* --- 3. LIGHTBOX --- */
+        #lightbox {
+            position: fixed; 
+            inset: 0; 
+            background: #000; 
+            z-index: 2000;
+            display: none; 
+            flex-direction: column;
+            /* Use dynamic viewport height for better mobile support */
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        .lb-header {
+            padding: 20px; 
+            position: absolute; 
+            top: 0; 
+            right: 0; 
+            left: 0; 
+            z-index: 20; /* Increased Z-Index */
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+        }
+
+        .lb-play-btn {
+            color: #fff; 
+            font-size: 20px; 
+            cursor: pointer; 
+            padding: 10px; 
+            border-radius: 50%; 
+            transition: 0.2s;
+        }
+
+        .lb-play-btn:hover { 
+            background: rgba(255,255,255,0.1); 
+        }
+
+        .lb-main { 
+            flex: 1; 
+            position: relative; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            overflow: hidden; /* Added to prevent overflow */
+            width: 100%;
+        }
+
+        .lb-img { 
+            max-width: 100%; 
+            max-height: 100%; 
+            object-fit: contain; 
+            transition: transform 0.2s; 
+            /* Added padding to ensure it fits well inside the area */
+            padding: 10px 0;
+            box-sizing: border-box;
+        }
+        
+        .lb-footer {
+            height: 70px; 
+            background: #111; 
+            border-top: 1px solid var(--border);
+            display: flex; 
+            justify-content: space-around; 
+            align-items: center;
+            padding-bottom: env(safe-area-inset-bottom);
+            position: relative;
+            z-index: 20; /* Increased Z-Index to stay above image */
+        }
+
+        .lb-action {
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 4px;
+            font-size: 10px; 
+            color: #888; 
+            background: none; 
+            border: none; 
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .lb-action i { font-size: 20px; }
+        .lb-action.active-sel { color: var(--primary); }
+        .lb-action.active-fav { color: #ff4081; }
+
+        /* Toast Message */
+        #toast {
+            position: fixed; 
+            top: 20px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            background: #222; 
+            border: 1px solid var(--border); 
+            color: #fff;
+            padding: 10px 20px; 
+            border-radius: 50px; 
+            z-index: 4000;
+            display: none; 
+            font-size: 13px; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+    

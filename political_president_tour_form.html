@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!-- EventLens build: 2026-02-22 -->
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>जिला अध्यक्ष जी का प्रवास - EventLens</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/political_president_tour_form.script1.js?v=20260222_2"></script>
+    <link rel="stylesheet" href="assets/css/political_president_tour_form.style1.css?v=20260222_2"/>
+
+</head>
+
+<body class="py-4 px-3">
+
+<!-- MAIN CARD -->
+<div id="main-card" class="glass rounded-2xl mx-auto overflow-hidden" style="max-width:520px;">
+
+  <!-- Header Banner -->
+  <div id="header-banner">
+    <div class="header-pattern"></div>
+    <img id="brand-header-img" src="" alt="" />
+    <div class="header-overlay"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:16px 18px;z-index:2;">
+      <div style="display:flex;align-items:flex-end;gap:12px;">
+        <div id="logo-wrap" style="width:52px;height:52px;border-radius:14px;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.25);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);">
+          <i id="default-icon" class="fa-solid fa-route" style="font-size:20px;color:white;"></i>
+          <img id="custom-logo" src="" alt="logo" style="width:100%;height:100%;object-fit:contain;display:none;" />
+        </div>
+        <div style="flex:1;min-width:0;">
+          <h1 id="org-name" style="margin:0;font-size:17px;font-weight:800;color:white;line-height:1.25;text-shadow:0 1px 4px rgba(0,0,0,.4);">जिला अध्यक्ष जी का प्रवास</h1>
+          <p id="org-subtitle" style="margin:3px 0 0;font-size:12px;color:rgba(255,255,255,.75);font-weight:500;">कार्यक्रम पंजीयन</p>
+        </div>
+      </div>
+      <p id="org-tagline" style="margin:7px 0 0;font-size:11px;color:rgba(255,255,255,.6);font-weight:500;display:none;"></p>
+    </div>
+  </div>
+
+  <!-- Form Body -->
+  <div style="padding:20px 16px 6px;">
+    <form id="f" autocomplete="off" novalidate>
+
+      <!-- Section: कार्यक्रम विवरण -->
+      <div class="section-label"><i class="fa-solid fa-calendar-days" style="color:var(--c1)"></i> कार्यक्रम विवरण</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div>
+          <label class="field-label">स्तर (Level) <span style="color:#f87171">*</span></label>
+          <div style="position:relative;">
+            <select id="program_level" class="input-field" required>
+              <option value="">— Level —</option>
+              <option value="जिला">जिला</option>
+              <option value="विधानसभा">विधानसभा</option>
+              <option value="मंडल">मंडल</option>
+            </select>
+            <i class="fa-solid fa-chevron-down" style="position:absolute;right:11px;top:50%;transform:translateY(-50%);color:rgba(148,163,184,.6);font-size:11px;pointer-events:none;"></i>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">प्रकार <span style="color:#f87171">*</span></label>
+          <select id="program_type" class="input-field" required>
+            <option value="">-- कार्यक्रम का प्रकार चुनें --</option>
+            <option value="संगठनात्मक बैठक / कार्यक्रम">संगठनात्मक बैठक / कार्यक्रम</option>
+            <option value="सामाजिक/ सांस्कृतिक / बैठक कार्यक्रम">सामाजिक/ सांस्कृतिक / बैठक कार्यक्रम</option>
+            <option value="लोकार्पण / भूमिपूजन/शासकीय कार्यक्रम / बैठक">लोकार्पण / भूमिपूजन/शासकीय कार्यक्रम / बैठक</option>
+            <option value="शोक संवेदना कार्यक्रम/निजी प्रवास/स्वागत कार्यक्रम">शोक संवेदना कार्यक्रम/निजी प्रवास/स्वागत कार्यक्रम</option>
+            <option value="मीडिया कार्यक्रम">मीडिया कार्यक्रम</option>
+            <option value="अन्य शहर में संघटनात्मक प्रवास / बैठक">अन्य शहर में संघटनात्मक प्रवास / बैठक</option>
+            <option value="अन्य कोई कार्यक्रम">अन्य कोई कार्यक्रम</option>
+            <option value="प्रवास में सामान्य भेट/ स्वागत/ मुलाक़ात/ भोजन">प्रवास में सामान्य भेट/ स्वागत/ मुलाक़ात/ भोजन</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label class="field-label">कार्यक्रम का नाम <span style="color:#f87171">*</span></label>
+        <input type="text" id="program_name" class="input-field" placeholder="कार्यक्रम का नाम लिखें" required>
+      </div>
+
+      <!-- Section: स्थान -->
+      <div class="section-label" style="margin-top:6px;"><i class="fa-solid fa-location-dot" style="color:var(--c1)"></i> स्थान</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div>
+          <label class="field-label" style="font-size:11px;">जिला <span style="color:#f87171">*</span></label>
+          <div style="position:relative;">
+            <select id="district" class="input-field" required style="font-size:13px;padding:12px 26px 12px 10px;">
+              <option value="">— जिला —</option>
+            </select>
+            <i class="fa-solid fa-chevron-down" style="position:absolute;right:7px;top:50%;transform:translateY(-50%);color:rgba(148,163,184,.6);font-size:9px;pointer-events:none;"></i>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" style="font-size:11px;">विधानसभा</label>
+          <div style="position:relative;">
+            <select id="vidhansabha" class="input-field" style="font-size:13px;padding:12px 26px 12px 10px;">
+              <option value="">— विधानसभा —</option>
+            </select>
+            <i class="fa-solid fa-chevron-down" style="position:absolute;right:7px;top:50%;transform:translateY(-50%);color:rgba(148,163,184,.6);font-size:9px;pointer-events:none;"></i>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" style="font-size:11px;">मंडल</label>
+          <div style="position:relative;">
+            <select id="mandal" class="input-field" style="font-size:13px;padding:12px 26px 12px 10px;">
+              <option value="">— मंडल —</option>
+            </select>
+            <i class="fa-solid fa-chevron-down" style="position:absolute;right:7px;top:50%;transform:translateY(-50%);color:rgba(148,163,184,.6);font-size:9px;pointer-events:none;"></i>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div>
+          <label class="field-label">दिनांक <span style="color:#f87171">*</span></label>
+          <input type="date" id="tour_date" class="input-field" required>
+        </div>
+        <div>
+          <label class="field-label">स्थान <span style="color:#f87171">*</span></label>
+          <input type="text" id="tour_location" class="input-field" placeholder="venue / स्थान" required>
+        </div>
+      </div>
+
+      <!-- Section: अन्य जानकारी -->
+      <div class="section-label" style="margin-top:6px;"><i class="fa-solid fa-circle-info" style="color:var(--c1)"></i> अन्य जानकारी</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div>
+          <label class="field-label">कुल उपस्थिति</label>
+          <input type="number" id="total_attendance" class="input-field" placeholder="संख्या" min="0" inputmode="numeric">
+        </div>
+        <div>
+          <label class="field-label">अन्य प्रमुख वक्ता</label>
+          <input type="text" id="other_speakers" class="input-field" placeholder="नाम, नाम...">
+        </div>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label class="field-label">कार्यक्रम की जानकारी</label>
+        <textarea id="program_details" class="input-field" placeholder="कार्यक्रम के बारे में जानकारी..."></textarea>
+      </div>
+
+      <!-- ══ PHOTO UPLOAD ══ -->
+      <div class="section-label"><i class="fa-solid fa-camera" style="color:var(--c1)"></i> फोटो अपलोड</div>
+
+      <!-- Hidden input: accept HEIC/HEIF too -->
+      <input type="file" id="photo"
+        accept="image/*,.heic,.heif,image/heic,image/heif"
+        multiple
+        style="display:none;"
+      />
+
+      <!-- Drop Zone -->
+      <div id="photo-drop-zone" onclick="triggerFileInput()">
+        <!-- Empty state -->
+        <div id="dz-empty">
+          <div style="width:52px;height:52px;border-radius:14px;background:rgba(249,115,22,.12);border:1.5px solid rgba(249,115,22,.25);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">
+            <i class="fa-solid fa-cloud-arrow-up" style="font-size:22px;color:var(--c1);"></i>
+          </div>
+          <div style="font-size:15px;font-weight:700;color:rgba(226,232,240,.9);margin-bottom:5px;">Photos चुनें / खींचें</div>
+          <div style="font-size:12px;color:rgba(100,116,139,.8);line-height:1.6;">
+            iPhone <span style="color:rgba(148,163,184,.6);">·</span> Android <span style="color:rgba(148,163,184,.6);">·</span> HEIC <span style="color:rgba(148,163,184,.6);">·</span> JPG <span style="color:rgba(148,163,184,.6);">·</span> PNG<br/>
+            <span style="color:rgba(249,115,22,.85);font-weight:600;">50–100 photos एक साथ</span> — compress होकर upload होंगी
+          </div>
+        </div>
+
+        <!-- Thumbnails grid (hidden initially) -->
+        <div id="photo-grid"></div>
+
+        <!-- Footer bar inside dropzone -->
+        <div id="photo-count-bar" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(249,115,22,.07);border:1px solid rgba(249,115,22,.18);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:7px;">
+              <i class="fa-solid fa-images" style="color:var(--c1);font-size:13px;"></i>
+              <span style="font-size:13px;font-weight:700;color:rgba(226,232,240,.9);"><span id="photo-count-num">0</span> photos</span>
+              <span id="photo-size-total" style="font-size:11px;color:rgba(100,116,139,.75);"></span>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" onclick="event.stopPropagation();triggerFileInput()" style="font-size:11px;font-weight:700;color:var(--c1);background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.25);padding:4px 10px;border-radius:7px;cursor:pointer;">
+                <i class="fa-solid fa-plus" style="margin-right:3px;"></i>जोड़ें
+              </button>
+              <button type="button" onclick="event.stopPropagation();clearAllPhotos()" style="font-size:11px;font-weight:600;color:rgba(239,68,68,.8);background:none;border:none;cursor:pointer;padding:4px 8px;">
+                सब हटाएं
+              </button>
+            </div>
+          </div>
+          <!-- Mini converting indicator -->
+          <div id="converting-indicator" style="display:none;margin-top:8px;font-size:11px;color:rgba(167,139,250,.85);display:flex;align-items:center;gap:6px;">
+            <i class="fa-solid fa-circle-notch fa-spin" style="font-size:10px;"></i>
+            <span id="converting-text">HEIC convert हो रहा है...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall upload progress -->
+      <div id="upload-progress-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span id="progress-label" style="font-size:12px;font-weight:600;color:rgba(226,232,240,.85);">Uploading...</span>
+          <span id="progress-count" style="font-size:12px;font-weight:700;color:var(--c1);"></span>
+        </div>
+        <div id="upload-progress-bar-bg"><div id="upload-progress-bar"></div></div>
+        <div id="progress-detail" style="font-size:10px;color:rgba(100,116,139,.7);margin-top:5px;"></div>
+      </div>
+
+      <!-- Status msg -->
+      <div id="status-msg"></div>
+
+      <!-- Submit -->
+      <div style="margin-top:20px;padding-bottom:4px;">
+        <button type="submit" id="submitBtn">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span id="submitBtnText">सबमिट करें</span>
+        </button>
+      </div>
+
+    </form>
+
+    <div id="footer-bar"><span id="footer-text">Powered by EventLens</span></div>
+  </div>
+</div>
+
+<!-- SUCCESS SCREEN -->
+<div id="success-screen" class="glass rounded-2xl mx-auto text-center" style="max-width:520px;padding:44px 28px;">
+  <div style="width:70px;height:70px;border-radius:50%;background:rgba(16,185,129,.14);border:2px solid rgba(16,185,129,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:28px;color:#34d399;">
+    <i class="fa-solid fa-circle-check"></i>
+  </div>
+  <h2 style="font-size:22px;font-weight:800;color:white;margin:0 0 8px;">धन्यवाद! 🙏</h2>
+  <p id="success-msg" style="color:rgba(203,213,225,.85);font-size:14px;line-height:1.6;margin:0 0 24px;">
+    कार्यक्रम की जानकारी सफलतापूर्वक सेव हो गई।
+  </p>
+  <div id="success-stats" style="display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap;"></div>
+  <button onclick="resetForm()" style="padding:12px 26px;border-radius:12px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.12);color:rgba(226,232,240,.9);font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.02em;">
+    <i class="fa-solid fa-rotate-right" style="margin-right:8px;"></i>नया फॉर्म
+  </button>
+</div>
+
+<script src="assets/js/district_data_95f287552ba4.js?v=20260222_2"></script>
+<script src="assets/js/political_president_tour_form.script2.js?v=20260222_2"></script>
+</body>
+</html>

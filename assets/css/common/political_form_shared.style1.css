@@ -1,0 +1,115 @@
+    :root {
+      --c1: #f97316; /* primary */
+      --c2: #ef4444; /* secondary */
+      --bgimg: none;
+    }
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(249, 115, 22, 0.14), transparent 50%),
+        radial-gradient(circle at bottom right, rgba(234, 88, 12, 0.10), transparent 50%),
+        linear-gradient(180deg, rgba(2, 6, 23, 0.92), rgba(2, 6, 23, 0.98)),
+        var(--bgimg);
+      background-size: cover;
+      background-attachment: fixed;
+      color: #fff;
+    }
+    .glass {
+      background: rgba(30, 41, 59, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.40);
+    }
+    .input-field {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      color: white;
+      transition: all 0.25s ease;
+    }
+    .input-field:focus {
+      border-color: var(--c1);
+      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.18);
+      outline: none;
+    }
+    .input-field:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      background: rgba(15, 23, 42, 0.35);
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+    .brand-text {
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      background-image: linear-gradient(to right, var(--c1), var(--c2));
+    }
+    .brand-bg { background-image: linear-gradient(to right, var(--c1), var(--c2)); }
+    .brand-ring { box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.16); }
+  
+
+    /* === EventLens Embed/Light/Preview Patch (2026-02-17) === */
+    html, body { height: 100%; }
+    body.el-embed {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden;
+      background-attachment: scroll !important;
+    }
+    body.el-embed [class*="max-w-"] {
+      max-width: 100% !important;
+    }
+    body.el-embed img {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+    /* Light mode (optional via ?theme=light) */
+    body.el-light {
+      color: #0f172a !important;
+      background: #f8fafc !important;
+    }
+    body.el-light .glass {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border: 1px solid rgba(15, 23, 42, 0.10) !important;
+      box-shadow: 0 14px 28px rgba(2, 6, 23, 0.10) !important;
+    }
+    body.el-light .input-field {
+      background: rgba(255, 255, 255, 0.96) !important;
+      color: #0f172a !important;
+      border: 1px solid rgba(15, 23, 42, 0.18) !important;
+    }
+    body.el-light .input-field::placeholder {
+      color: rgba(15, 23, 42, 0.45) !important;
+    }
+
+
+/* ===== EventLens: Light mode visibility fixes (auto) ===== */
+body.mode-light{ color:#0f172a !important; }
+body.mode-light .card,
+body.mode-light .panel,
+body.mode-light .section,
+body.mode-light .container,
+body.mode-light .wrap,
+body.mode-light .box{
+  background: rgba(255,255,255,.92) !important;
+  border-color: rgba(15,23,42,.14) !important;
+}
+body.mode-light input,
+body.mode-light select,
+body.mode-light textarea{
+  background: rgba(255,255,255,.96) !important;
+  color:#0f172a !important;
+  border-color: rgba(15,23,42,.18) !important;
+}
+body.mode-light input::placeholder,
+body.mode-light textarea::placeholder{
+  color: rgba(15,23,42,.45) !important;
+}
+body.mode-light label,
+body.mode-light .label{ color: rgba(15,23,42,.85) !important; }
+body.mode-light .muted,
+body.mode-light .hint,
+body.mode-light .help{ color: rgba(15,23,42,.65) !important; }
+body.mode-light select option{ background:#ffffff; color:#0f172a; }
+/* ===== /EventLens: Light mode visibility fixes ===== */

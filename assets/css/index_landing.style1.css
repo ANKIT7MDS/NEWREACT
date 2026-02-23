@@ -1,0 +1,18 @@
+    .hero-bg{
+      background-color:#020617;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(56,189,248,.18) 0px, transparent 55%),
+        radial-gradient(at 90% 0%, rgba(139,92,246,.18) 0px, transparent 55%),
+        radial-gradient(at 50% 100%, rgba(236,72,153,.14) 0px, transparent 55%);
+    }
+    .glass{
+      background: rgba(30,41,59,.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .gradient-text{
+      background: linear-gradient(to right, #38bdf8, #818cf8);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .shadow-brand { box-shadow: 0 12px 45px rgba(14,165,233,.25); }
+  
